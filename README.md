@@ -1,25 +1,28 @@
-# READ ME – Team 4 – CUT&Tag
+# READ ME – Team 4 - CUT&Tag
 
 **Authors:** Dogukan, Isabella, Manas
 
 ## Overview
 
-This code automates the CUT&Tag protocol used by Dr Leung to profile where proteins bind DNA (see Fig. 1). It runs on an Opentrons and covers: ConA bead preparation and cell binding, antibody and pA-Tn5 binding, tagmentation and SPRI-bead DNA extraction. It expects that the harvesting and counting cells, making of the antibody and pA-Tn5 mixes, PCR and qPCR steps are done manually. Dr Leung usually processes 16-32 samples per experiment when this protocol is performed by hand, compared to which, this automated protocol can handle up to 96 per run.
+This code automates the CUT&Tag protocol used by Dr Leung to profile where proteins bind DNA (see Fig. 1). It runs on an Opentrons and covers: ConA bead preparation and cell binding, antibody and pA-Tn5 binding, tagmentation and SPRI-bead DNA extraction. It expects that the harvesting and counting cells, making of the antibody and pA-Tn5 mixes, PCR and qPCR steps are done manually. Dr Leung usually processes 16–32 samples per experiment when this protocol is performed by hand, compared to which, this automated protocol can handle up to 96 per run.
 
-![Schematic of the CUT&Tag protocol](images/fig1_cut_and_tag_schematic.png)
-*Fig. 1. Schematic of the CUT&Tag protocol.*
+![Fig. 1. Schematic of the CUT&Tag protocol.](images/fig1_cut_and_tag_schematic.png)
+
+**Fig. 1. Schematic of the CUT&Tag protocol.**
 
 ## Files
 
-* `combined_opt_day1.py` - the whole protocol for the actual experiment, only day 1
-* `combined_opt_day2.py` - the whole protocol for the actual experiment, only day 2
-* `Team 4 Pseudocode.pdf` - a step-by-step description of the protocol
-* `Step1-test.py` - the test protocol for step one
-* `Step3-test.py` - the test protocol for step three
-* `Step5-test.py` - the test protocol for step five
-* `Step7-test.py` - the test protocol for step seven
-* `Step8-test.py` - the test protocol for step eight
-* `Step9-test.py` - the test protocol for step nine
+* `ture-run/combined_opt_day1.py` — the whole protocol for the actual experiment, only day 1
+* `ture-run/combined_opt_day2.py` — the whole protocol for the actual experiment, only day 2
+* `Team 4 Pseudocode.pdf` — a step-by-step description of the protocol
+* `all_steps-test.py` — full-protocol test script
+* `parts-test/step1-test.py` — the test protocol for step one
+* `parts-test/step3-test.py` — the test protocol for step three
+* `parts-test/step5-test.py` — the test protocol for step five
+* `parts-test/step7-test.py` — the test protocol for step seven
+* `parts-test/step8-test.py` — the test protocol for step eight
+* `parts-test/step9-part1-test.py` — the test protocol for step nine (part 1)
+* `parts-test/step9-part2-test.py` — the test protocol for step nine (part 2)
 
 ## Required Reagents
 
@@ -39,6 +42,8 @@ This code automates the CUT&Tag protocol used by Dr Leung to profile where prote
 
 ### Volume Required Based on Common Number of Samples
 
+**Fig. 2. Volume of reagents (µL) required based on number of samples.** Note: the reservoir can only contain 15 mL in each section and 10% extra should be loaded to allow for liquid the tips can't reach.
+
 | No of samples | 16 | 32 | 48 | 64 | 80 | 96 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **BindingBuffer** | 6400 | 12800 | *19200* | *25600* | *32000* | *38400* |
@@ -53,8 +58,6 @@ This code automates the CUT&Tag protocol used by Dr Leung to profile where prote
 | **Ethanol** | 6400 | 12800 | *19200* | *25600* | *32000* | *38400* |
 | **Water** | 288 | 576 | 864 | 1152 | 1440 | 1728 |
 
-*Fig. 2. Volume of reagents (µL) required based on number of samples. Note, the reservoir can only contain 15 mL in each section and 10% extra should be loaded to allow for liquid the tips can't reach.*
-
 ## Initial Labware Set-Up
 
 * **Left pipette:** P300 Multi channel
@@ -65,11 +68,12 @@ This code automates the CUT&Tag protocol used by Dr Leung to profile where prote
 3. 2x V bottom 96 well plate
 4. Reservoir with 12 sections
 5. Liquid waste
-6. 4x 300 µL tip rack
+6. $4 \times 300\ \mu\text{L}$ tip rack
 7. 1x 20 µL tip rack
 8. Trash
 
 For example, for 96 samples, the Reservoirs should be set up as follows:
+
 * **Day 1, Reservoir 1:** Binding Buffer (15 mL), Binding Buffer (15 mL), Binding Buffer (12 mL), Wash Buffer (15 mL), Wash Buffer (4 mL), Con A Slurry (1.1 mL), Cells (1.5 mL), Antibody Mix (5.5 mL)
 * **Day 2, Reservoir 1:** Dig 300 Buffer (15 mL), Dig 300 Buffer (15 mL), Dig 300 Buffer (15 mL), Dig 300 Buffer (15 mL), Dig 300 Buffer (5 mL), DigWashBuffer (15 mL), DigWashBuffer (6 mL), pAT Mix (5.5 mL), Tag Buffer (3 mL), Guanidine (3 mL), Bead Suspension (11 mL), Ethanol (15 mL)
 * **Day 2, Reservoir 2:** Ethanol (15 mL), Ethanol (12 mL), Water (2 mL)
@@ -88,22 +92,22 @@ This would use 1,056 of the 300 µL tips and 864 of the 20 µL tips.
 3. Based on number of samples, change the `w` variable's columns, and adjust the number of tips accordingly
 4. Upload the protocol to the Opentrons App.
 5. Run Labware Position Check.
-6. Complete the manual steps after pauses i.e. the $4^\circ\text{C}$ rotator overnight, the thermomixer, and tip refills.
+6. Complete the manual steps after pauses i.e. the $4^{\circ}\text{C}$ rotator overnight, the thermomixer, and tip refills.
 
 ## Protocol Overview
 
 The protocol runs as two scripts, one per day. The full step-by-step logic is in `Team 4 Pseudocode.pdf`; this section shows what each run does and when you need to step in.
 
-### Day 1 - `combined_opt_day1.py`
+### Day 1 — `ture-run/combined_opt_day1.py`
 
 * **Step 1 - Prepare ConA beads:** the robot adds ConA slurry and binding buffer, does two magnet washes, then resuspends the beads in 10 µL.
 * **Step 3 - Bind cells to beads:** the robot works out the cell volume from your cell count, adds cells and wash buffer, then mixes. At the pause, rotate the plate for 10 min at room temperature, then return it and resume.
-* **Step 5 - Bind primary antibody:** the robot removes the supernatant, adds 50 µL antibody mix, then mixes. When the run ends, rotate the plate overnight at $4^\circ\text{C}$.
+* **Step 5 - Bind primary antibody:** the robot removes the supernatant, adds 50 µL antibody mix, then mixes. When the run ends, rotate the plate overnight at $4^{\circ}\text{C}$.
 
-### Day 2 - `combined_opt_day2.py`
+### Day 2 — `ture-run/combined_opt_day2.py`
 
 * **Step 7 - Bind pA-Tn5:** the robot does one Dig-Wash wash, adds 50 µL pA-Tn5 mix, then mixes. At the pause, rotate for 30 min at room temperature, then resume.
-* **Step 8 - Wash and tagment:** the robot does three Dig-300 washes, then adds 25 µL Tag buffer. After each wash, rotate for 5 min and return the plate to the magnet. At the final pause, incubate at $37^\circ\text{C}$ for 30 min in the thermomixer, and warm the GuHCl and SPRI beads.
+* **Step 8 - Wash and tagment:** the robot does three Dig-300 washes, then adds 25 µL Tag buffer. After each wash, rotate for 5 min and return the plate to the magnet. At the final pause, incubate at $37^{\circ}\text{C}$ for 30 min in the thermomixer, and warm the GuHCl and SPRI beads.
 * **Step 9 - Extract DNA:** the robot adds GuHCl and SPRI beads, does two ethanol washes, air-dries, elutes in 18 µL water, and moves 16 µL into the PCR plate. Collect the PCR plate at the end.
 
 ## How to Read the Code
@@ -114,12 +118,12 @@ The protocol runs as two scripts, one per day. The full step-by-step logic is in
 * `protocol.pause()` waits until you press Resume; `protocol.delay()` waits for a set time.
 * Each helper uses fresh tips, and reagent wells are mixed before every aspiration.
 
-> **Check before using real reagents:** The scripts command `height_from_base` $z=1\text{ mm}$ without demonstrating that it captures beads in this plate. They also leave nominal liquid behind during washes by aspirating 190 µL rather than the entire volume. In particular, Day 1's cell-buffer calculation does not include that carryover. Following the scripted volumes, Day 1 ends with nominally 80 µL per well (30 µL left after the final 190 µL removal, plus 50 µL antibody mix), but Day 2 starts by attempting to aspirate 190 µL. These volume assumptions need correction and physical validation before treating the scripts as a continuous experimental workflow.
+> **Check before using real reagents:** The scripts command `height_from_base` $= 1$ mm without demonstrating that it captures beads in this plate. They also leave nominal liquid behind during washes by aspirating 190 µL rather than the entire volume. In particular, Day 1's cell-buffer calculation does not include that carryover. Following the scripted volumes, Day 1 ends with nominally 80 µL per well (30 µL left after the final 190 µL removal, plus 50 µL antibody mix), but Day 2 starts by attempting to aspirate 190 µL. These volume assumptions need correction and physical validation before treating the scripts as a continuous experimental workflow.
 
 ## Problems Remaining
 
 * Big runs require several tip refills
-* There's no on-deck rotation or $37^\circ\text{C}$ step
+* There's no on-deck rotation or $37^{\circ}\text{C}$ step
 * qPCR steps must be done by hand
 * Bead loss to plastic if low-retention tips aren't available
 
