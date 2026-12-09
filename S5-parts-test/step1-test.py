@@ -16,7 +16,7 @@ def run(protocol: protocol_api.ProtocolContext):
     mock_tubes = protocol.load_labware("greiner_96_wellplate_323ul", 8)
 
     GREEN_SOURCE = dye_reservoir["A3"]
-    BLUE_SOURCE = dye_reservoir["A2"]
+    RED_SOURCE = dye_reservoir["A2"]
     WASTE = protocol.fixed_trash
 
     # Pipettes
@@ -36,7 +36,7 @@ def run(protocol: protocol_api.ProtocolContext):
         # p20.drop_tip()
         # p20.pick_up_tip()
 
-        p300.aspirate(190, BLUE_SOURCE)
+        p300.aspirate(190, RED_SOURCE)
         p300.dispense(190, start_well.bottom(1.5))
         p300.mix(5, 100, start_well.bottom(1.5))
 
@@ -49,8 +49,8 @@ def run(protocol: protocol_api.ProtocolContext):
         p300.drop_tip()
         p300.pick_up_tip()
 
-        # Blue wash and second removal
-        p300.aspirate(200, BLUE_SOURCE)
+        # Red wash and second removal
+        p300.aspirate(200, RED_SOURCE)
         p300.dispense(200, mock_well.bottom(1.1))
         p300.mix(5, 100, mock_well.bottom(1.5))
         p300.aspirate(200, mock_well.bottom(1.1))
@@ -58,7 +58,7 @@ def run(protocol: protocol_api.ProtocolContext):
         p300.blow_out()
         p20.drop_tip()
         p20.pick_up_tip()
-        p20.aspirate(10, BLUE_SOURCE)
+        p20.aspirate(10, RED_SOURCE)
         p20.dispense(10, mock_well.bottom(1.4))
         p20.mix(5, 8, mock_well.bottom(1.5))
         p300.drop_tip()

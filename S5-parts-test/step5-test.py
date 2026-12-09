@@ -3,7 +3,7 @@ metadata = {"protocolName": "Hello OT-2", "apiLevel": "2.26"}
 
 # Inputs
 N_SAMPLES = 1
-START_BLUE_UL = 200
+START_RED_UL = 200
 ANTIBODY_GREEN_UL = 50
 SAMPLE_WELLS = ["A3"]
 
@@ -28,10 +28,10 @@ def run(protocol: protocol_api.ProtocolContext):
     for i in range(N_SAMPLES):
         sample = mock_tubes[SAMPLE_WELLS[i]]
 
-        # Remove blue
+        # Remove red
         p300.pick_up_tip()
-        p300.aspirate(START_BLUE_UL, sample.bottom(1))
-        p300.dispense(START_BLUE_UL, WASTE)
+        p300.aspirate(START_RED_UL, sample.bottom(1))
+        p300.dispense(START_RED_UL, WASTE)
         p300.drop_tip()
 
         # Add green

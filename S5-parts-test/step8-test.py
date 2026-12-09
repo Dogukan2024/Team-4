@@ -3,7 +3,7 @@ metadata = {"protocolName": "CUT&Tag Step 8 - dye only", "apiLevel": "2.26"}
 
 N_SAMPLES = 1
 SAMPLE_WELLS = ["A5"]
-START_BLUE_UL = 50
+START_RED_UL = 50
 WASH_WATER_UL = 200
 N_WASHES = 3
 TAG_GREEN_UL = 25
@@ -31,9 +31,9 @@ def run(protocol: protocol_api.ProtocolContext):
     for i in range(N_SAMPLES):
         sample = mock_tubes[SAMPLE_WELLS[i]]
 
-        # Remove blue
-        p300.aspirate(START_BLUE_UL, sample.bottom(1))
-        p300.dispense(START_BLUE_UL, WASTE)
+        # Remove red
+        p300.aspirate(START_RED_UL, sample.bottom(1))
+        p300.dispense(START_RED_UL, WASTE)
         p300.drop_tip()
         p300.pick_up_tip()
 

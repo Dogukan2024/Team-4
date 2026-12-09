@@ -5,7 +5,7 @@ metadata = {"protocolName": "Hello OT-2", "apiLevel": "2.26"}
 N_SAMPLES = 1
 TARGET_CELLS_PER_SAMPLE = 10000
 CELL_STOCK_CONC_CELLS_PER_ML = 100000
-BLUE_UL = 10
+RED_UL = 10
 FINAL_UL = 200
 SAMPLE_WELLS = ["A2"]
 
@@ -21,7 +21,7 @@ def run(protocol: protocol_api.ProtocolContext):
         raise ValueError("N_SAMPLES must be positive and fit SAMPLE_WELLS")
 
     green_ul = TARGET_CELLS_PER_SAMPLE * 1000 / CELL_STOCK_CONC_CELLS_PER_ML
-    water_ul = FINAL_UL - BLUE_UL - green_ul
+    water_ul = FINAL_UL - RED_UL - green_ul
     if green_ul <= 0 or green_ul > 190 or water_ul < 0:
         raise ValueError("Calculated green/water volumes are invalid")
 
@@ -32,7 +32,7 @@ def run(protocol: protocol_api.ProtocolContext):
     start_tubes = protocol.load_labware("greiner_96_wellplate_323ul", 5)
     mock_tubes = protocol.load_labware("greiner_96_wellplate_323ul", 8)
 
-    BLUE_SOURCE = dye_reservoir["A2"]
+    RED_SOURCE = dye_reservoir["A2"]
     GREEN_SOURCE = dye_reservoir["A3"]
     WATER_SOURCE = dye_reservoir["A4"]
 
@@ -47,7 +47,7 @@ def run(protocol: protocol_api.ProtocolContext):
             return p300
         raise ValueError(f"Volume {volume} uL cannot be pipetted with these pipettes")
 
-    pipette_for(BLUE_UL)
+    pipette_for(RED_UL)
     pipette_for(green_ul)
     if water_ul > 0:
         pipette_for(water_ul)
@@ -56,11 +56,11 @@ def run(protocol: protocol_api.ProtocolContext):
     for i in range(N_SAMPLES):
         sample = mock_tubes[SAMPLE_WELLS[i]]
 
-        # Blue
-        pipette = pipette_for(BLUE_UL)
+        # Red
+        pipette = pipette_for(RED_UL)
         pipette.pick_up_tip()
-        pipette.aspirate(BLUE_UL, BLUE_SOURCE)
-        pipette.dispense(BLUE_UL, sample.bottom(1))
+        pipette.aspirate(RED_UL, RED_SOURCE)
+        pipette.dispense(RED_UL, sample.bottom(1))
         pipette.drop_tip()
 
         # Green

@@ -5,7 +5,7 @@ N_SAMPLES = 1
 SAMPLE_WELLS = ["A4"]
 START_GREEN_UL = 50
 WASH_WATER_UL = 200
-PATN5_BLUE_UL = 50
+PATN5_RED_UL = 50
 
 
 def run(protocol: protocol_api.ProtocolContext):
@@ -17,7 +17,7 @@ def run(protocol: protocol_api.ProtocolContext):
     mock_tubes = protocol.load_labware("greiner_96_wellplate_323ul", 8)
 
     WATER_SOURCE = reservoir ["A4"]
-    BLUE_SOURCE = reservoir ["A2"]
+    RED_SOURCE = reservoir ["A2"]
     WASTE = protocol.fixed_trash
 
     # Pipette
@@ -44,9 +44,9 @@ def run(protocol: protocol_api.ProtocolContext):
         p300.drop_tip()
         p300.pick_up_tip()
 
-        # Add blue
-        p300.aspirate(PATN5_BLUE_UL, BLUE_SOURCE)
-        p300.dispense(PATN5_BLUE_UL, sample.bottom(2))
+        # Add red
+        p300.aspirate(PATN5_RED_UL, RED_SOURCE)
+        p300.dispense(PATN5_RED_UL, sample.bottom(2))
         p300.blow_out(WASTE)
         # p300.drop_tip()
         # p300.pick_up_tip()
